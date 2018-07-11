@@ -9,7 +9,7 @@ Welcome to the FEI wiki!
         ...
     </fbody>
 </fei>
-'''
+```
 
 The fbody may contain shotStmt, sceneStmt, quantStmt
 ```
@@ -29,7 +29,7 @@ The fbody may contain shotStmt, sceneStmt, quantStmt
         ...
     </quantStmt>
 </fbody>
-'''
+```
 
 shotStmt may be nested inside sceneStmt
 ```
@@ -45,4 +45,4 @@ shotStmt may be nested inside sceneStmt
         </shotStmt>
      </scene>
 </sceneStmt>
-'''
+```
