@@ -1,48 +1,30 @@
-Welcome to the FEI wiki!
+![FEI - Film Encoding Initiative](../raw/master/docs/FEI_Header.png)
 
-```
-<fei>
-    <fhead>
-        ...
-    </fhead>
-    <fbody>
-        ...
-    </fbody>
-</fei>
-```
+This wiki aims to provide guidelines for the FEI (Film Encoding Initiative) file format.
 
-The fbody may contain shotStmt, sceneStmt, quantStmt
-```
-<fbody>
-    <shotStmt>
-        <shot id="uid-shot-0001">
-            ...
-        </shot>
-        <shot id="uid-shot-0002">
-            ...
-        </shot>
-    </shotStmt>
-    <sceneStmt>
-        ...
-    </sceneStmt>
-    <quantStmt>
-        ...
-    </quantStmt>
-</fbody>
-```
+## 🎬 History
+Film Encoding Initiative, short FEI, was initiated by the [Center of Music and Film Informatics](http://www.cemfi.de/) at the HFM Detmold as a consistend, XML-based way of encoding cinematic documents in a machine-readable structure. 
 
-shotStmt may be nested inside sceneStmt
-```
-<sceneStmt>
-    <scene id="uid-scene-0001">
-        <shotStmt>
-            <shot>
-                ...
-            </shot>
-        </shotStmt>
-        <shotStmt>
-            ...
-        </shotStmt>
-     </scene>
-</sceneStmt>
-```
+The underlying idea of FEI originated from Music Encoding Initiative (MEI), a community-driven effort to define guidelines for encoding musical documents.
+
+The conception and development of FEI started out as a research project for students of the master class Audiovisual Arts Computing at the HfM and has since been intruduced to students and film scholars in workshops at the Filmhochschule Babelsberg, as well as the Berlin University of the Arts.
+
+
+
+## 📚 Documentation
+
+**Please note that this documentation is currently [incomplete](../issues/1)**
+
+For an overview of available elements, head over to the [list of all elements](List-of-all-elements).
+Learn more about the [file structure of FEI](File-structure) or the [idea to divide a movie into smaller parts](Film-structure).
+
+
+If you want to look for something more specific, you can browse by example:
+
+* [Film protocol](Example-›-Film-protocol) ([Source Code](../blob/master/examples/film-protocol/film-protocol.fei))
+
+If you have any problems or questions, feel free to open an [issue](../issues).
+
+## 🎼 MEI
+
+Like mentioned before, the FEI format is based on the idea of MEI. Therefore, some elements in this documentation are directly inherited from MEI, since they have already proven useful in countless usage scenarios. Instead of documenting them here, we provide a link to the original MEI documentation for now.
