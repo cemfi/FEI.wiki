@@ -13,7 +13,7 @@ The conception and development of FEI started out as a research project for stud
 
 ## 📚 Documentation
 
-**Please note that this documentation is currently [incomplete](../issues/1)**
+**Please note that this documentation is currently incomplete**
 
 For an overview of available elements, head over to the [list of all elements](List-of-all-elements).
 Learn more about the [file structure of FEI](File-structure) or the [idea to divide a movie into smaller parts](Film-structure).
