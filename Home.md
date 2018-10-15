@@ -3,11 +3,11 @@
 This wiki aims to provide guidelines for the FEI (Film Encoding Initiative) file format.
 
 ## 🎬 History
-Film Encoding Initiative, short FEI, was initiated by the [Center of Music and Film Informatics](http://www.cemfi.de/) at the HFM Detmold as a consistend, XML-based way of encoding cinematic documents in a machine-readable structure. 
+Film Encoding Initiative, short FEI, was initiated by the [Center of Music and Film Informatics](http://www.cemfi.de/) at the HFM Detmold as a consistent, XML-based way of encoding cinematic documents in a machine-readable structure. 
 
 The underlying idea of FEI originated from Music Encoding Initiative (MEI), a community-driven effort to define guidelines for encoding musical documents.
 
-The conception and development of FEI started out as a research project for students of the master class Audiovisual Arts Computing at the HfM and has since been introduced to students and film scholars in workshops at the Filmhochschule Babelsberg, as well as the Berlin University of the Arts.
+The conception and development of FEI started out as a research project for students of the master class Audiovisual Arts Computing at the HfM Detmold & HS OWL and has since been introduced to students and film scholars in workshops at the Filmhochschule Babelsberg, as well as the Berlin University of the Arts.
 
 
 
