@@ -2,7 +2,7 @@
 
 The `titlestmt` element provides info about the movie title. It is the parent of one or more `title` elements that can provide the title as well as sub-titles in multiple languages.
 
-When the `titlestmt` only contains a title string without any attributes, the shorthand version is recommended. A single `title` element with the title string as content replaces the `titlestmt` (See [Usage](#usage)).
+When the `titlestmt` only contains a title string without any attributes, the shorthand version is recommended. A single `title` element with the title string as content replaces the `titlestmt` (See [shorthand usage](#shorthand-variant)).
 
 ## Definition
 
