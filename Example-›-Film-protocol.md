@@ -11,11 +11,11 @@ The following image shows the original film protocol for the shortfilm "[Father 
 
 The basic structure of the document contains the `fei`-tag as well as its two children `fhead` and `fbody`.
 
-```xml
-<fei>
-    <fhead>...</fhead>
-    <fbody>...</fbody>
-</fei>
+```
+{
+    "fhead": ...
+    "fbody": ...
+}
 ```
 
 
@@ -24,14 +24,14 @@ The basic structure of the document contains the `fei`-tag as well as its two ch
 
 The `fhead` element contains all metadata for the film such as the used version, production info and a crew list.
 
-```xml
-<fhead>
-    <titlestmt>...</titlestmt>
-    <editionstmt>...</editionstmt>
-    <prodstmt>...</prodstmt>
-    <genrestmt>...</genrestmt>
-    <crewlist>...</crewlist>
-</fhead>
+```
+"fhead": {
+    "titlestmt": ...
+    "editionstmt": ...
+    "prodstmt": ...
+    "genrestmt": ...
+    "crewlist": ...
+}
 ```
 
 
@@ -40,10 +40,10 @@ The `fhead` element contains all metadata for the film such as the used version,
 
 The [`titlestmt`](titlestmt) element provides info about the movie title. It is the parent of one or more `title` elements that can provide the title and subtitles in multiple languages.
 
-```xml
-<titlestmt>
-    <title>Father and Daughter</title>
-</titlestmt>
+```
+"titlestmt": [
+    "Father and Daughter"
+]
 ```
 
 
@@ -52,18 +52,22 @@ The [`titlestmt`](titlestmt) element provides info about the movie title. It is 
 
 The [`editionstmt`](editionstmt) element is the container element for version information about the film. It contains one or more `edition` elements that each provide data like release date or duration as well as the possibility to link a source file.
 
-```xml
-<editionstmt>
-    <edition id="current">
-        <date>April 2001</date>
-        <duration>00:09:22</duration>
-        <source>Father and Daughter HD.mp4</source>
-    </edition>
-    <edition id="04jpth">
-        <date>2004</date>
-        <desc>theatrical</desc>
-    </edition>
-</editionstmt>
+```
+"editionstmt": {
+  "edition": [
+    {
+      "date": "April 2001",
+      "duration": "00:09:22",
+      "source": "Father and Daughter HD.mp4",
+      "id": "current"
+    },
+    {
+      "date": "2004",
+      "desc": "theatrical",
+      "id": "04jpth"
+    }
+  ]
+}
 ```
 
 
@@ -72,27 +76,35 @@ The [`editionstmt`](editionstmt) element is the container element for version in
 
 The [`prodstmt`](prodstmt) element provides info about the production of the film. This ranges from companies to individuals. The two child-elements `production` and `distributor` can be extended with the more generic `proditem` element that also provides a role description.
 
-```xml
-<prodstmt>
-    <production>
-        <corpname>CinéTé Filmproductie BV</corpname>
-        <corpname>Cloudrunner Ltd.</corpname>
-        <persname>Claire Jennings</persname>
-        <persname>Willem Thijssen</persname>
-    </production>
-    <distributor>
-        <corpname>Crest International</corpname>
-        <editionreference target="04jpth"></editionreference>
-    </distributor>
-    <proditem>
-        <proddesc>technical direction</proddesc>
-        <corpname>Spider Eye Ltd.</corpname>
-    </proditem>
-    <proditem>
-        <proddesc>sound mixing</proddesc>
-        <corpname>Studio SPR</corpname>
-    </proditem>
-</prodstmt>
+```
+{
+  "prodstmt": {
+    "production": {
+      "corpname": [
+        "CinéTé Filmproductie BV",
+        "Cloudrunner Ltd."
+      ],
+      "persname": [
+        "Claire Jennings",
+        "Willem Thijssen"
+      ]
+    },
+    "distributor": {
+      "corpname": "Crest International",
+      "editionreference": "04jpth"
+    },
+    "proditem": [
+      {
+        "proddesc": "technical direction",
+        "corpname": "Spider Eye Ltd."
+      },
+      {
+        "proddesc": "sound mixing",
+        "corpname": "Studio SPR"
+      }
+    ]
+  }
+}
 ```
 
 
@@ -101,12 +113,14 @@ The [`prodstmt`](prodstmt) element provides info about the production of the fil
 
 The [`genrestmt`](genrestmt) (Genre statement) is the container for one or more `genreitem` elements that each provide a genre from the [list of available genres](List-of-available-genres).
 
-```xml
-<genrestmt>
-    <genreitem>Animation</genreitem>
-    <genreitem>Short</genreitem>
-    <genreitem>Drama</genreitem>
-</genrestmt>
+```
+"genrestmt": {
+  "genreitem": [
+    "Animation",
+    "Short",
+    "Drama"
+  ]
+}
 ```
 
 
@@ -115,24 +129,36 @@ The [`genrestmt`](genrestmt) (Genre statement) is the container for one or more 
 
 The [`crewlist`](crewlist) (Crew list) links different crew members and their roles to the film. There are one or more `crewitem` child elements that describe the role and individual.
 
-```xml
-<crewlist>
-    <crewitem>
-        <role>director</role>
-        <role>writer</role>
-        <role>animation and backgrounds</role>
-        <persname>Michael Dudok de Wit</persname>
-    </crewitem>
-    <crewitem>
-        <role>additional animation</role>
-        <persname>Arjan Wilschut</persname>
-    </crewitem>
-    ...
-    <crewitem>
-        <role>mixing</role>
-        <corpname>Studio SPR</corpname>
-    </crewitem>
-</crewlist>
+```
+{
+  "crewlist": {
+    "crewitem": [
+      {
+        "role": [
+          "director",
+          "writer",
+          "animation and backgrounds"
+        ],
+        "persname": "Michael Dudok de Wit"
+      },
+      {
+        "role": [
+          "additional animation"
+        ],
+        "persname": "Arjan Wilschut"
+      },
+      
+      ...
+      
+      {
+        "role": [
+          "special thanks"
+        ],
+        "persname": "Anthony Smith"
+      }
+    ]
+  }
+}
 ```
 
 
