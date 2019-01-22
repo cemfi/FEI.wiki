@@ -197,7 +197,7 @@ The `measurementstmt` (measurement statement) contains one or more `measurementi
 
 #### Film structure
 
-The film can be hierarchically structured into smaller sections, which are organized sequentially in time. In FEI, this structure is represented in `sequentialstmts". `sequentialstmts` contain a sequence of the following elements:
+The film can be hierarchically structured into smaller sections, which are organized sequentially in time. In FEI, this structure is represented in `sequentialstmts". `sequentialstmt` contain a sequence of the following elements:
 * `shot`
 * `multishot`
 * `scene`
