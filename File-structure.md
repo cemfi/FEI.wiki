@@ -6,14 +6,14 @@ The `fhead` element contains all metadata for the film such as the used version,
 
 An FEI document that represents typical fhead usage is [available in the sample section](../blob/master/examples/fhead-sample/fhead-sample.fei)
 
-```xml
-<fhead>
-    <titlestmt>...</titlestmt>
-    <editionstmt>...</editionstmt>
-    <prodstmt>...</prodstmt>
-    <genrestmt>...</genrestmt>
-    <crewlist>...</crewlist>
-</fhead>
+```
+"fhead": {
+    "titlestmt": ...
+    "editionstmt": ...
+    "prodstmt": ...
+    "genrestmt": ...
+    "crewlist": ...
+}
 ```
 
 ### `fbody` - The data
@@ -22,10 +22,9 @@ The data of an FEI-file is stored in the document body, the `fbody` element. The
 
 For the `fbody` element, a [sample encoding is available in the repository](..//blob/master/examples/fbody-sample/fbody-sample.fei)
 
-```xml
-<fbody>
-	<quantstmt type="measure" id="measure_up">...</quantstmt>
-    <quantstmt type="measure" id="measure_down">...</quantstmt>
-    <shotstmt>...</shotstmt>
-</fbody>
+```
+"fbody": {
+  "sequentialstmt": ...
+  "measurementstmt": ...
+}
 ```
