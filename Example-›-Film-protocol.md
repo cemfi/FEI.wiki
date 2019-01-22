@@ -53,21 +53,19 @@ The [`titlestmt`](titlestmt) element provides info about the movie title. It is 
 The [`editionstmt`](editionstmt) element is the container element for version information about the film. It contains one or more `edition` elements that each provide data like release date or duration as well as the possibility to link a source file.
 
 ```
-"editionstmt": {
-  "edition": [
-    {
-      "date": "April 2001",
-      "duration": "00:09:22",
-      "source": "Father and Daughter HD.mp4",
-      "id": "current"
-    },
-    {
-      "date": "2004",
-      "desc": "theatrical",
-      "id": "04jpth"
-    }
-  ]
-}
+"editionstmt": [
+  {
+    "date": "April 2001",
+    "duration": "00:09:22",
+    "source": "Father and Daughter HD.mp4",
+    "id": "current"
+  },
+  {
+    "date": "2004",
+    "desc": "theatrical",
+    "id": "04jpth"
+  }
+]
 ```
 
 
@@ -77,33 +75,31 @@ The [`editionstmt`](editionstmt) element is the container element for version in
 The [`prodstmt`](prodstmt) element provides info about the production of the film. This ranges from companies to individuals. The two child-elements `production` and `distributor` can be extended with the more generic `proditem` element that also provides a role description.
 
 ```
-{
-  "prodstmt": {
-    "production": {
-      "corpname": [
-        "CinéTé Filmproductie BV",
-        "Cloudrunner Ltd."
-      ],
-      "persname": [
-        "Claire Jennings",
-        "Willem Thijssen"
-      ]
-    },
-    "distributor": {
-      "corpname": "Crest International",
-      "editionreference": "04jpth"
-    },
-    "proditem": [
-      {
-        "proddesc": "technical direction",
-        "corpname": "Spider Eye Ltd."
-      },
-      {
-        "proddesc": "sound mixing",
-        "corpname": "Studio SPR"
-      }
+"prodstmt": {
+  "production": {
+    "corpname": [
+      "CinéTé Filmproductie BV",
+      "Cloudrunner Ltd."
+    ],
+    "persname": [
+      "Claire Jennings",
+      "Willem Thijssen"
     ]
-  }
+  },
+  "distributor": {
+    "corpname": "Crest International",
+    "editionreference": "04jpth"
+  },
+  "proditem": [
+    {
+      "proddesc": "technical direction",
+      "corpname": "Spider Eye Ltd."
+    },
+    {
+      "proddesc": "sound mixing",
+      "corpname": "Studio SPR"
+    }
+  ]
 }
 ```
 
@@ -130,34 +126,32 @@ The [`genrestmt`](genrestmt) (Genre statement) is the container for one or more 
 The [`crewlist`](crewlist) (Crew list) links different crew members and their roles to the film. There are one or more `crewitem` child elements that describe the role and individual.
 
 ```
-{
-  "crewlist": {
-    "crewitem": [
-      {
-        "role": [
-          "director",
-          "writer",
-          "animation and backgrounds"
-        ],
-        "persname": "Michael Dudok de Wit"
-      },
-      {
-        "role": [
-          "additional animation"
-        ],
-        "persname": "Arjan Wilschut"
-      },
+"crewlist": {
+  "crewitem": [
+    {
+      "role": [
+        "director",
+        "writer",
+        "animation and backgrounds"
+      ],
+      "persname": "Michael Dudok de Wit"
+    },
+    {
+      "role": [
+        "additional animation"
+      ],
+      "persname": "Arjan Wilschut"
+    },
       
-      ...
+    ...
       
-      {
-        "role": [
-          "special thanks"
-        ],
-        "persname": "Anthony Smith"
-      }
-    ]
-  }
+    {
+      "role": [
+        "special thanks"
+      ],
+      "persname": "Anthony Smith"
+    }
+  ]
 }
 ```
 
