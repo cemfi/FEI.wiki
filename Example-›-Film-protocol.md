@@ -163,39 +163,42 @@ The [`crewlist`](crewlist) (Crew list) links different crew members and their ro
 
 The data of an FEI-file is stored in the document body, the `fbody` element. There are several ways data can be stored. At the moment, the `fbody` covers quantitative data and film protocols with the division in sequence, scene and shot.
 
-The fbody content for this filmprotocol covers both quantitative data (heart rate measurements) and a film protocol:
+The fbody content for this filmprotocol covers both a film protocol and quantitative data (heart rate measurements):
 
-```xml
-<fbody>
-    <quantstmt type="measure" id="measure_up">...</quantstmt>
-    <quantstmt type="measure" id="measure_down">...</quantstmt>
-    <shotstmt>...</shotstmt>
-</fbody>
+```
+"fbody": {
+  "sequentialstmt": ...
+  "measurementstmt": ...
+}
 ```
 
 
 
-#### `quantstmt`
+#### `measurementstmt`
 
-The `quantstmt` (Quantitative statement) is the most flexible of data containers in FEI. It contains one or more `quantitem` elements that represent the single elements of the dataset. The type of data is not specified and can be included in the form of attributes. A description of the dataset via a `quantdesc` element is also possible.
+The `measurementstmt` (measurement statement) contains one or more `measurementitem` elements that represent a sequence of measurements. A description of the dataset via a `quantdesc` element is also possible.
 
-```xml
-<quantstmt type="measure" id="measure_up">
-    <quantdesc>heartrate significant rise</quantdesc>
-    <quantitem>
-        <timecode>00:00:00</timecode>
-        <value>12</value>
-    </quantitem>
-    <quantitem>
-        <timecode>00:00:01</timecode>
-        <value>9</value>
-    </quantitem>
-    ...
-    <quantitem>
-        <timecode>00:07:55</timecode>
-        <value>25</value>
-    </quantitem>
-</quantstmt>
+```
+"measurementstmt": {
+  "measurementitem": [
+    {
+      "description": "Erhöhung der Herzfrequenz",
+      "id": "measure_up",
+      "data": [
+        {
+          "timecode": "00:00:00",
+          "value": "12"
+        },
+        {
+          "timecode": "00:00:01",
+          "value": "9"
+        },
+        ...
+      ],
+   },
+   ...
+  ]
+}
 ```
 
 
