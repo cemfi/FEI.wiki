@@ -53,20 +53,18 @@ The [`titlestmt`](titlestmt) element provides info about the movie title. It is 
 The [`editionstmt`](editionstmt) element is the container element for version information about the film. It contains one or more `edition` elements that each provide data like release date or duration as well as the possibility to link a source file.
 
 ```
-"editionstmt": {
-  "editionitem": [
-    {
-      "date": "April 2001",
-      "duration": "00:09:22",
-      "source": "Father and Daughter HD.mp4",
-      "id": "current"
-    },
-    {
-      "date": "2004",
-      "desc": "theatrical",
-      "id": "04jpth"
-    }
-  ]
+"editionstmt": [
+  {
+    "date": "April 2001",
+    "duration": "00:09:22",
+    "source": "Father and Daughter HD.mp4",
+    "id": "current"
+  },
+  {
+    "date": "2004",
+    "desc": "theatrical",
+    "id": "04jpth"
+  }
 }
 ```
 
@@ -92,7 +90,7 @@ The [`prodstmt`](prodstmt) element provides info about the production of the fil
     "corpname": "Crest International",
     "editionreference": "04jpth"
   },
-  "proditem": [
+  "prodtask": [
     {
       "proddesc": "technical direction",
       "corpname": "Spider Eye Ltd."
@@ -112,13 +110,11 @@ The [`prodstmt`](prodstmt) element provides info about the production of the fil
 The [`genrestmt`](genrestmt) (Genre statement) is the container for one or more `genreitem` elements that each provide a genre from the [list of available genres](List-of-available-genres).
 
 ```
-"genrestmt": {
-  "genreitem": [
-    "Animation",
-    "Short",
-    "Drama"
-  ]
-}
+"genrestmt": [
+  "Animation",
+  "Short",
+  "Drama"
+]
 ```
 
 
@@ -128,33 +124,31 @@ The [`genrestmt`](genrestmt) (Genre statement) is the container for one or more 
 The [`crewlist`](crewlist) (Crew list) links different crew members and their roles to the film. There are one or more `crewitem` child elements that describe the role and individual.
 
 ```
-"crewlist": {
-  "crewitem": [
-    {
-      "role": [
-        "director",
-        "writer",
-        "animation and backgrounds"
-      ],
-      "persname": "Michael Dudok de Wit"
-    },
-    {
-      "role": [
-        "additional animation"
-      ],
-      "persname": "Arjan Wilschut"
-    },
+"crewlist": [
+  {
+    "role": [
+      "director",
+      "writer",
+      "animation and backgrounds"
+    ],
+    "persname": "Michael Dudok de Wit"
+  },
+  {
+    "role": [
+      "additional animation"
+    ],
+    "persname": "Arjan Wilschut"
+  },
       
-    ...
+  ...
       
-    {
-      "role": [
-        "special thanks"
-      ],
-      "persname": "Anthony Smith"
-    }
-  ]
-}
+  {
+    "role": [
+      "special thanks"
+    ],
+    "persname": "Anthony Smith"
+  }
+]
 ```
 
 
@@ -179,26 +173,24 @@ The fbody content for this filmprotocol covers both a film protocol and quantita
 The `measurementstmt` (measurement statement) contains one or more `measurementitem` elements that represent a sequence of measurements. A description of the dataset via a `quantdesc` element is also possible.
 
 ```
-"measurementstmt": {
-  "measurementitem": [
-    {
-      "description": "Erhöhung der Herzfrequenz",
-      "id": "measure_up",
-      "data": [
-        {
-          "timecode": "00:00:00",
-          "value": "12"
-        },
-        {
-          "timecode": "00:00:01",
-          "value": "9"
-        },
-        ...
-      ],
+"measurementstmt": [
+  {
+    "description": "Erhöhung der Herzfrequenz",
+    "id": "measure_up",
+    "data": [
+      {
+        "timecode": "00:00:00",
+        "value": "12"
+      },
+      {
+        "timecode": "00:00:01",
+        "value": "9"
+      },
+      ...
+    ],
    },
    ...
-  ]
-}
+]
 ```
 
 
@@ -260,3 +252,5 @@ This element contains a group of `shot` elements
     ...
 </shotstmt>
 ```
+
+##### `annotations`
