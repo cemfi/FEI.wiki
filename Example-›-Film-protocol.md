@@ -53,19 +53,21 @@ The [`titlestmt`](titlestmt) element provides info about the movie title. It is 
 The [`editionstmt`](editionstmt) element is the container element for version information about the film. It contains one or more `edition` elements that each provide data like release date or duration as well as the possibility to link a source file.
 
 ```
-"editionstmt": [
-  {
-    "date": "April 2001",
-    "duration": "00:09:22",
-    "source": "Father and Daughter HD.mp4",
-    "id": "current"
-  },
-  {
-    "date": "2004",
-    "desc": "theatrical",
-    "id": "04jpth"
-  }
-]
+"editionstmt": {
+  "editionitem": [
+    {
+      "date": "April 2001",
+      "duration": "00:09:22",
+      "source": "Father and Daughter HD.mp4",
+      "id": "current"
+    },
+    {
+      "date": "2004",
+      "desc": "theatrical",
+      "id": "04jpth"
+    }
+  ]
+}
 ```
 
 
