@@ -197,13 +197,21 @@ The `measurementstmt` (measurement statement) contains one or more `measurementi
 
 #### Film structure
 
-The film can be hierarchically structured into smaller sections. In FEI, we propose three depth layers: sequences, scenes and shots. For each of these layers a container is provided that can both provide information on its segments and nest smaller layers in its children. Since the film protocol template only uses shots, the `shotstmt` is the only one used here. For more information about the film structure layers, please [visit the documentation](Film-structure).
+The film can be hierarchically structured into smaller sections, which are organized sequentially in time. In FEI, this structure is represented in `sequentialstmts". `sequentialstmts` contain a sequence of the following elements:
+* `shot`
+* `multishot`
+* `scene`
+* `sequence`
+* `act`
+* `other`
 
-##### `shot`
+These child elements can contain another `sequentialstmts` with elements that are more fine-grained. E.g., multiple shots can be contained inside a sequence, and multiple sequences inside an act. For more information about the film structure layers, please [visit the documentation](Film-structure).
 
-The smallest section of a film is a shot. It can be defined with in- and out-points. The `shot` element can contain a `description` element as well as data about the shot with the use of `quantstmt`.
+##### shot, multishot, scene, sequence, act, other
 
-```xml
+These elements have the following structure:
+
+```
 <shot id="2">
     <summary>Wolke im Himmel</summary>
     <timecodestart>00:00:09</timecodestart>
@@ -221,36 +229,6 @@ The smallest section of a film is a shot. It can be defined with in- and out-poi
         <quantitem type="audio">Leitmotiv Akkordeon: Intro</quantitem>
     </quantstmt>
 </shot>
-```
-
-##### `shotstmt`
-
-This element contains a group of `shot` elements
-
-```xml
-<shotstmt>
-    <shot id="0">
-        <summary>START</summary>
-        <timecodestart>00:00:00</timecodestart>
-        <quantstmt>
-            <quantitem type="referenceframe">
-                <timecode>00:00:00</timecode>
-                <source>img_log/001.jpg</source>
-            </quantitem>
-        </quantstmt>
-    </shot>
-    <shot id="1">
-        <summary>Vorspann,Titel</summary>
-        <timecodestart>00:00:02</timecodestart>
-        <quantstmt>
-            <quantitem type="referenceframe">
-                <timecode>00:00:02</timecode>
-                <source>img_log/002.jpg</source>
-            </quantitem>
-        </quantstmt>
-    </shot>
-    ...
-</shotstmt>
 ```
 
 ##### `annotations`
