@@ -212,23 +212,25 @@ These child elements can contain another `sequentialstmts` with elements that ar
 These elements have the following structure:
 
 ```
-<shot id="2">
-    <summary>Wolke im Himmel</summary>
-    <timecodestart>00:00:09</timecodestart>
-    <quantstmt>
-        <quantitem type="referenceframe">
-            <timecode>00:00:09</timecode>
-            <source>img_log/003.jpg</source>
-        </quantitem>
-        <quantitem type="camera">HN</quantitem>
-        <quantitem type="camera">front</quantitem>
-        <quantitem type="camera">Normalperspektive</quantitem>
-        <quantitem type="transition">Aufblende</quantitem>
-        <quantitem type="imagery">Braun</quantitem>
-        <quantitem type="imagery">Weiß</quantitem>
-        <quantitem type="audio">Leitmotiv Akkordeon: Intro</quantitem>
-    </quantstmt>
-</shot>
+{
+  "summary": "Sonniger Tag: Vater und Tochter radeln auf Weg durch Landschaft richtung Kamera",
+  "timecodestart": "00:00:17",
+  "structure": "shot",
+  "annotations": [ ... ]
+}
 ```
 
 ##### `annotations`
+```
+"annotations": [
+  {
+    "type": "reference_frame",
+    "source": "img_log/006.jpg"
+  },
+  {
+    "type": "text",
+    "about": "audio.music",
+    "text": "Leitmotiv Refrain"
+  }
+]
+```
